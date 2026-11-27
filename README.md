@@ -11,7 +11,13 @@ npm run build      # génère le site final dans dist/
 npm run preview    # sert dist/ pour vérifier avant mise en ligne
 ```
 
-Le dossier `dist/` se dépose tel quel chez n'importe quel hébergeur statique (Netlify, Cloudflare Pages, OVH…).
+## Mise en ligne
+
+Le site est hébergé sur [Railway](https://railway.com), relié au dépôt GitHub `Zertye/maison-aulna`.
+
+- **Publier une modification** : `git add -A`, `git commit -m "…"`, `git push`. Railway reconstruit et remplace le site tout seul, en deux minutes environ.
+- **Comment ça marche** : le `Dockerfile` génère le site, puis un petit serveur (Caddy, réglé dans `Caddyfile`) sert les fichiers.
+- **Changer d'adresse** : dans Railway, onglet *Settings → Networking* du service, ajouter le nom de domaine, puis mettre la variable `SITE_URL` à la nouvelle adresse (ex. `https://www.maisonaulna.com`). Elle alimente les URL canoniques, le plan du site et le flux RSS.
 
 ## Où modifier quoi
 
