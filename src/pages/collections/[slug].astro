@@ -1,0 +1,8 @@
+---
+import CollectionPage from '@/views/CollectionPage.astro';
+import { collectionSlugs, type CollectionSlug } from '@/i18n/routes';
+
+export const getStaticPaths = () => collectionSlugs.map((slug) => ({ params: { slug } }));
+const slug = Astro.params.slug as CollectionSlug;
+---
+<CollectionPage lang="fr" slug={slug} />

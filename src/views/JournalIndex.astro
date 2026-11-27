@@ -1,0 +1,66 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Appel from '@/components/Appel.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import type { Lang } from '@/data/site';
+import { journalPage, home } from '@/i18n/pages';
+import { t } from '@/i18n/ui';
+import { routes, url, categoryKeys, categoryUrl, articleUrl, type CategoryKey } from '@/i18n/routes';
+import { getArticles, articleSlug, breadcrumbSchema } from '@/lib/articles';
+
+interface Props { lang: Lang; category?: CategoryKey }
+const { lang, category } = Astro.props;
+const c = journalPage[lang];
+const ui = t(lang);
+const abs = (path: string) => new URL(path, Astro.site).href;
+
+const all = await getArticles(lang);
+const articles = category ? all.filter((article) => article.data.category === category) : all;
+const [first, ...rest] = articles;
+
+const cat = category ? ui.categories[category] : undefined;
+const title = cat ? `${cat.name} — ${c.title}` : c.title;
+const description = cat ? `${cat.description} ${ui.journal.categoryLead(cat.name)}` : c.description;
+const alternates = category ? { fr: categoryUrl(category, 'fr'), pl: categoryUrl(category, 'pl') } : routes.journal;
+const crumbs = category
+  ? [{ label: c.title, href: url('journal', lang) }, { label: cat!.name }]
+  : [{ label: c.title }];
+
+const schemas = [
+  breadcrumbSchema([
+    { name: ui.home, url: abs(routes.home[lang]) },
+    { name: c.title, url: abs(routes.journal[lang]) },
+    ...(category ? [{ name: cat!.name, url: abs(alternates[lang]) }] : []),
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: `${c.title} — Maison Aulna`,
+    url: abs(routes.journal[lang]),
+    inLanguage: lang,
+    blogPost: articles.map((article) => ({ '@type': 'BlogPosting', headline: article.data.title, url: abs(articleUrl(articleSlug(article), lang)) })),
+  },
+];
+---
+<Base lang={lang} title={title} description={description} alternates={alternates} current="journal" jsonLd={schemas}>
+  <PageHero lang={lang} title={cat ? cat.name : c.h1} lead={cat ? cat.description : c.lead} crumbs={crumbs}>
+    <nav class="rubriques" aria-label={ui.journal.title}>
+      <a href={url('journal', lang)} aria-current={!category ? 'page' : undefined}>{ui.journal.all}</a>
+      {categoryKeys.map((key) => (
+        <a href={categoryUrl(key, lang)} aria-current={category === key ? 'page' : undefined}>{ui.categories[key].name}</a>
+      ))}
+    </nav>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="articles">
+        {first && <ArticleCard article={first} lang={lang} featured heading="h2" eager />}
+        {rest.map((article) => <ArticleCard article={article} lang={lang} heading="h2" />)}
+      </div>
+    </div>
+  </section>
+
+  <Appel title={home[lang].appelTitle} text={home[lang].appelText} href={url('contact', lang)} label={ui.cta.catalogue} />
+</Base>

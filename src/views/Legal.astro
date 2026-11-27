@@ -1,0 +1,26 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import type { Lang } from '@/data/site';
+import { legal } from '@/i18n/pages';
+import { routes } from '@/i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = legal[lang];
+---
+<Base lang={lang} title={c.title} description={c.description} alternates={routes.legal} noindex>
+  <PageHero lang={lang} title={c.h1} crumbs={[{ label: c.title }]} />
+
+  <section class="section">
+    <div class="wrap texte prose">
+      <p class="a-completer">{c.pending}</p>
+      {c.sections.map((section) => (
+        <>
+          <h2>{section.title}</h2>
+          <p>{section.text}</p>
+        </>
+      ))}
+    </div>
+  </section>
+</Base>

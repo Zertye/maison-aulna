@@ -1,0 +1,82 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Photo from '@/components/Photo.astro';
+import Seal from '@/components/Seal.astro';
+import Appel from '@/components/Appel.astro';
+import type { Lang } from '@/data/site';
+import { founders } from '@/data/founders';
+import { fondateurs } from '@/i18n/pages';
+import { t } from '@/i18n/ui';
+import { routes, url } from '@/i18n/routes';
+import { breadcrumbSchema } from '@/lib/articles';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = fondateurs[lang];
+const ui = t(lang);
+const abs = (path: string) => new URL(path, Astro.site).href;
+const crumbs = breadcrumbSchema([
+  { name: ui.home, url: abs(routes.home[lang]) },
+  { name: ui.nav.maison, url: abs(routes.maison[lang]) },
+  { name: c.title, url: abs(routes.fondateurs[lang]) },
+]);
+const people = founders.map((founder) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: founder.name,
+  ...(founder.role?.[lang] ? { jobTitle: founder.role[lang] } : {}),
+  ...(founder.link ? { sameAs: founder.link } : {}),
+  worksFor: { '@type': 'Organization', name: 'Maison Aulna' },
+}));
+---
+<Base lang={lang} title={c.title} description={c.description} alternates={routes.fondateurs} current="maison" jsonLd={[crumbs, ...people]}>
+  <PageHero lang={lang} title={c.h1} lead={c.lead} crumbs={[{ label: ui.nav.maison, href: url('maison', lang) }, { label: c.title }]} />
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="fondateurs">
+        {founders.map((founder) => (
+          <li class="fondateur">
+            {founder.photo
+              ? <Photo name={founder.photo} lang={lang} alt={founder.name} ratio={4 / 5} width={600} sizes="(min-width: 1000px) 22vw, 46vw" class="fondateur__photo" />
+              : <Seal class="fondateur__sceau" label="" letters={founder.initials} />}
+            <h2>{founder.name}</h2>
+            {founder.role?.[lang] && <p class="fondateur__role">{founder.role[lang]}</p>}
+            {founder.bio?.[lang] && <p class="fondateur__bio">{founder.bio[lang]}</p>}
+            {founder.link && <a class="text-link" href={founder.link} rel="noopener">{c.profile}</a>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--papier">
+    <div class="wrap duo">
+      <div class="duo__text">
+        <h2>{c.departTitle}</h2>
+        {c.depart.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div class="duo__text">
+        <h2>{c.visionTitle}</h2>
+        <p class="serif-lead">{c.vision}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--seul"><h2>{c.methodeTitle}</h2></div>
+      <ul class="colonnes">
+        {c.methode.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Appel title={c.appelTitle} text={c.appelText} href={url('contact', lang)} label={ui.cta.contact} secondHref={url('maison', lang)} secondLabel={ui.nav.maison} />
+</Base>

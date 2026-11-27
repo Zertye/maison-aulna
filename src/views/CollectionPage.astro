@@ -1,0 +1,104 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Photo from '@/components/Photo.astro';
+import Appel from '@/components/Appel.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import CollectionTile from '@/components/CollectionTile.astro';
+import type { Lang } from '@/data/site';
+import { collection as getCollectionData, collections } from '@/data/collections';
+import { collectionsPage, home } from '@/i18n/pages';
+import { t } from '@/i18n/ui';
+import { routes, url, collectionUrl, type CollectionSlug } from '@/i18n/routes';
+import { getArticles, breadcrumbSchema } from '@/lib/articles';
+
+interface Props { lang: Lang; slug: CollectionSlug }
+const { lang, slug } = Astro.props;
+const item = getCollectionData(slug);
+const text = item.text[lang];
+const c = collectionsPage[lang];
+const ui = t(lang);
+const abs = (path: string) => new URL(path, Astro.site).href;
+const alternates = { fr: collectionUrl(slug, 'fr'), pl: collectionUrl(slug, 'pl') };
+const related = (await getArticles(lang)).filter((article) => article.data.collections.includes(slug)).slice(0, 3);
+const others = collections.filter((other) => other.slug !== slug);
+const crumbs = breadcrumbSchema([
+  { name: ui.home, url: abs(routes.home[lang]) },
+  { name: c.title, url: abs(routes.collections[lang]) },
+  { name: item.name, url: abs(alternates[lang]) },
+]);
+---
+<Base lang={lang} title={`${item.name} — ${text.contents.replace(/\.$/, '')}`} description={text.metaDescription} alternates={alternates} current="collections" jsonLd={[crumbs]}>
+  <div class={`repere--${slug}`}>
+    <PageHero lang={lang} title={item.name} lead={text.contents} crumbs={[{ label: c.title, href: url('collections', lang) }, { label: item.name }]} photo={item.photo} photoPosition={item.photoPosition} />
+
+    <section class="section">
+      <div class="wrap duo">
+        <div class="duo__text">
+          {text.intro.map((paragraph, index) => <p class={index === 0 ? 'serif-lead' : undefined}>{paragraph}</p>)}
+        </div>
+        <div>
+          <h2>{text.insideTitle}</h2>
+          <dl class="rangs" style="margin-top: 1.75rem">
+            {text.inside.map((entry) => (
+              <div>
+                <dt>{entry.name}</dt>
+                <dd>{entry.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--papier">
+      <div class="wrap duo duo--inverse">
+        <div class="duo__media">
+          <Photo name={item.secondPhoto} lang={lang} ratio={4 / 3} sizes="(min-width: 900px) 38vw, 92vw" />
+        </div>
+        <div>
+          <h2>{text.serveTitle}</h2>
+          <ul class="tirets tirets--grand" style="margin-top: 1.5rem">
+            {text.serve.map((line) => <li>{line}</li>)}
+          </ul>
+          <h2 style="margin-top: clamp(2.5rem, 5vw, 3.5rem)">{text.pairTitle}</h2>
+          <ul class="tirets tirets--grand" style="margin-top: 1.5rem">
+            {text.pair.map((line) => <li>{line}</li>)}
+          </ul>
+          {item.alcohol && <p style="margin-top: 1.75rem; font-size: 0.9375rem; color: var(--brun-doux)">{ui.footer.alcohol}</p>}
+        </div>
+      </div>
+    </section>
+
+    {text.note && (
+      <section class="section section--serree">
+        <div class="wrap principe">
+          <p class="principe__phrase">{text.note.title}</p>
+          <p>{text.note.text}</p>
+        </div>
+      </section>
+    )}
+  </div>
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head section-head--seul"><h2>{c.relatedTitle}</h2></div>
+        <div class="articles">
+          {related.map((article) => <ArticleCard article={article} lang={lang} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--papier">
+    <div class="wrap">
+      <div class="section-head section-head--seul"><h2>{c.otherTitle}</h2></div>
+      <div class="mosaic mosaic--quatre">
+        {others.map((other) => <CollectionTile collection={other} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+
+  <Appel title={c.proTitle} text={c.proText} href={url('contact', lang)} label={ui.cta.catalogue} secondHref={url('pro', lang)} secondLabel={ui.nav.pro} />
+</Base>

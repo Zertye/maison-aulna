@@ -1,0 +1,67 @@
+---
+import type { Lang } from '@/data/site';
+import { t } from '@/i18n/ui';
+import { url, type Alternates, type RouteKey } from '@/i18n/routes';
+
+interface Props { lang: Lang; alternates: Alternates; current?: RouteKey }
+const { lang, alternates, current } = Astro.props;
+const ui = t(lang);
+const items: RouteKey[] = ['maison', 'collections', 'producteurs', 'pro', 'journal', 'contact'];
+---
+<header class="site-header" id="entete">
+  <div class="site-header__inner">
+    <a class="brand" href={url('home', lang)} aria-label={`Maison Aulna — ${ui.home}`}>
+      <span class="brand__maison">Maison</span>
+      <span class="brand__aulna">Aulna</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+      <span data-label-open={ui.menu} data-label-close={ui.close}>{ui.menu}</span>
+    </button>
+
+    <nav class="site-nav" id="navigation" aria-label={ui.navLabel}>
+      <ul class="site-nav__list">
+        {items.map((key) => (
+          <li><a href={url(key, lang)} aria-current={current === key ? 'page' : undefined}>{ui.nav[key as keyof typeof ui.nav]}</a></li>
+        ))}
+      </ul>
+      <div class="lang-switch" role="group" aria-label={ui.langLabel}>
+        <a href={alternates.fr} hreflang="fr" lang="fr" title="Français" aria-current={lang === 'fr' ? 'true' : undefined} data-astro-prefetch="false">FR</a>
+        <a href={alternates.pl} hreflang="pl" lang="pl" title="Polski" aria-current={lang === 'pl' ? 'true' : undefined} data-astro-prefetch="false">PL</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('entete')!;
+  const toggle = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const label = toggle.querySelector<HTMLElement>('[data-label-open]')!;
+  const nav = header.querySelector<HTMLElement>('.site-nav')!;
+  const desktop = window.matchMedia('(min-width: 1040px)');
+
+  const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  function setMenu(open: boolean) {
+    header.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('menu-ouvert', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? label.dataset.labelClose! : label.dataset.labelOpen!;
+  }
+
+  toggle.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
+  nav.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('is-open')) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  // Le menu plein écran n'existe qu'en petit format : on le referme si la fenêtre s'élargit.
+  desktop.addEventListener('change', (event) => { if (event.matches) setMenu(false); });
+</script>

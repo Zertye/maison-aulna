@@ -1,0 +1,48 @@
+---
+import { site, type Lang } from '@/data/site';
+import { t, ui as allUi } from '@/i18n/ui';
+import { url, categoryKeys, categoryUrl, type RouteKey } from '@/i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ui = t(lang);
+const pages: RouteKey[] = ['maison', 'fondateurs', 'collections', 'producteurs', 'pro', 'contact'];
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div>
+      <a class="brand brand--footer" href={url('home', lang)} aria-label={`Maison Aulna — ${ui.home}`}>
+        <span class="brand__maison">Maison</span>
+        <span class="brand__aulna">Aulna</span>
+      </a>
+      <p class="site-footer__desc">
+        <span lang="fr">{allUi.fr.descriptor}</span><br />
+        <span lang="pl">{allUi.pl.descriptor}</span>
+      </p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label={ui.footer.explore}>
+      <h2>{ui.footer.explore}</h2>
+      <ul>
+        {pages.map((key) => <li><a href={url(key, lang)}>{ui.nav[key as keyof typeof ui.nav]}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav class="site-footer__nav" aria-label={ui.journal.title}>
+      <h2><a href={url('journal', lang)}>{ui.journal.title}</a></h2>
+      <ul>
+        {categoryKeys.map((cat) => <li><a href={categoryUrl(cat, lang)}>{ui.categories[cat].name}</a></li>)}
+        <li><a href={`${url('journal', lang)}rss.xml`}>{ui.footer.rss}</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__legal">
+      <p>{ui.footer.alcohol}</p>
+      <p>
+        <a href={url('credits', lang)}>{ui.footer.credits}</a><br />
+        <a href={url('legal', lang)}>{ui.footer.legal}</a>
+      </p>
+      <p class="site-footer__copy">© {site.year} {site.name}</p>
+    </div>
+  </div>
+</footer>

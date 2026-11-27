@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '@/data/photos';
+import type { Lang } from '@/data/site';
+
+interface Props {
+  name: string;
+  lang: Lang;
+  /** Rapport largeur / hauteur du recadrage. Par défaut, celui de la photo. */
+  ratio?: number;
+  /** Largeur maximale générée, en pixels. Jamais au-delà de la photo d'origine. */
+  width?: number;
+  sizes?: string;
+  /** Point d'ancrage du recadrage : center, top, bottom, left, right. */
+  position?: string;
+  /** Image visible dès l'arrivée sur la page : chargée en priorité. */
+  eager?: boolean;
+  class?: string;
+  alt?: string;
+}
+
+const { name, lang, ratio, width = 960, sizes = '100vw', position = 'center', eager = false, class: className, alt } = Astro.props;
+const p = photo(name);
+const r = ratio ?? p.src.width / p.src.height;
+const w = Math.round(Math.min(width, p.src.width, p.src.height * r));
+const h = Math.round(w / r);
+const widths = [...new Set([w, Math.round(w * 0.66), Math.round(w * 0.4)])].filter((x) => x >= 200);
+---
+<Image
+  src={p.src}
+  alt={alt ?? p.alt[lang]}
+  width={w}
+  height={h}
+  fit="cover"
+  position={position}
+  widths={widths}
+  sizes={sizes}
+  quality={78}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding={eager ? 'sync' : 'async'}
+  class={className}
+/>

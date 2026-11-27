@@ -1,0 +1,21 @@
+---
+import Photo from './Photo.astro';
+import type { Lang } from '@/data/site';
+import type { Collection } from '@/data/collections';
+import { collectionUrl } from '@/i18n/routes';
+
+interface Props { collection: Collection; lang: Lang; size?: 'large' | 'moyenne' | 'petite'; heading?: 'h2' | 'h3' }
+const { collection, lang, size = 'petite', heading: Heading = 'h3' } = Astro.props;
+const text = collection.text[lang];
+const ratio = size === 'large' ? 16 / 10 : size === 'moyenne' ? 5 / 4.4 : 4 / 3;
+const sizes = size === 'large' ? '(min-width: 900px) 55vw, 92vw' : size === 'moyenne' ? '(min-width: 900px) 38vw, 92vw' : '(min-width: 900px) 30vw, 92vw';
+---
+<article class:list={['tile', `repere--${collection.slug}`, { 'tile--large': size === 'large', 'tile--moyenne': size === 'moyenne' }]}>
+  <Photo name={collection.photo} lang={lang} ratio={ratio} position={collection.photoPosition} sizes={sizes} />
+  <div class="etiquette">
+    <p class="etiquette__marque">Maison Aulna</p>
+    <Heading lang="fr"><a href={collectionUrl(collection.slug, lang)}>{collection.name}</a></Heading>
+    <p class="etiquette__contenu">{text.contents}</p>
+    <p class="etiquette__usage">{text.usage}</p>
+  </div>
+</article>

@@ -1,0 +1,36 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Photo from '@/components/Photo.astro';
+import type { Lang } from '@/data/site';
+import { allPhotos } from '@/data/photos';
+import { credits } from '@/i18n/pages';
+import { routes } from '@/i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = credits[lang];
+const photos = allPhotos();
+---
+<Base lang={lang} title={c.title} description={c.description} alternates={routes.credits}>
+  <PageHero lang={lang} title={c.h1} lead={c.lead} crumbs={[{ label: c.title }]} />
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="credits-liste">
+        {photos.map((item) => (
+          <li>
+            <Photo name={item.name} lang={lang} ratio={3 / 2} width={480} sizes="(min-width: 900px) 22vw, 46vw" />
+            <p>
+              {item.credit.title && <>« {item.credit.title} », </>}
+              {item.credit.author && <>{item.credit.author}, </>}
+              <a href={item.credit.url} rel="noopener">{item.credit.source}</a>,
+              <a href={item.credit.licenseUrl} rel="noopener license">{item.credit.license}</a>{item.credit.license === 'CC0' && <> ({c.publicDomain})</>}.
+              {c.cropped}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

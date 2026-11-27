@@ -1,0 +1,8 @@
+---
+import JournalIndex from '@/views/JournalIndex.astro';
+import { categoryKeys, categorySlugs, type CategoryKey } from '@/i18n/routes';
+
+export const getStaticPaths = () => categoryKeys.map((key) => ({ params: { cat: categorySlugs[key].fr }, props: { category: key } }));
+const { category } = Astro.props as { category: CategoryKey };
+---
+<JournalIndex lang="fr" category={category} />

@@ -1,0 +1,44 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import { site, type Lang } from '@/data/site';
+import { contact } from '@/i18n/pages';
+import { t } from '@/i18n/ui';
+import { routes } from '@/i18n/routes';
+import { breadcrumbSchema } from '@/lib/articles';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = contact[lang];
+const ui = t(lang);
+const abs = (path: string) => new URL(path, Astro.site).href;
+const schemas = [
+  breadcrumbSchema([{ name: ui.home, url: abs(routes.home[lang]) }, { name: c.title, url: abs(routes.contact[lang]) }]),
+  { '@context': 'https://schema.org', '@type': 'ContactPage', name: c.title, url: abs(routes.contact[lang]) },
+];
+---
+<Base lang={lang} title={c.title} description={c.description} alternates={routes.contact} current="contact" jsonLd={schemas}>
+  <PageHero lang={lang} title={c.h1} lead={c.lead} crumbs={[{ label: c.title }]} />
+
+  <section class="section">
+    <div class="wrap contact__grid">
+      <div>
+        <h2>{c.whoTitle}</h2>
+        <dl class="rangs" style="margin-top: 1.75rem">
+          {c.who.map((entry) => (
+            <div>
+              <dt>{entry.title}</dt>
+              <dd>{entry.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="contact__direct" style="margin-top: 2rem">
+          {c.direct}<br />
+          <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+      <ContactForm lang={lang} />
+    </div>
+  </section>
+</Base>

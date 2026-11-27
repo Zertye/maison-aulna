@@ -1,0 +1,63 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Appel from '@/components/Appel.astro';
+import CollectionTile from '@/components/CollectionTile.astro';
+import type { Lang } from '@/data/site';
+import { collections } from '@/data/collections';
+import { collectionsPage, home } from '@/i18n/pages';
+import { t } from '@/i18n/ui';
+import { routes, url, collectionUrl } from '@/i18n/routes';
+import { breadcrumbSchema } from '@/lib/articles';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = collectionsPage[lang];
+const ui = t(lang);
+const abs = (path: string) => new URL(path, Astro.site).href;
+const sizes = ['large', 'moyenne', 'petite', 'petite', 'petite'] as const;
+const schemas = [
+  breadcrumbSchema([{ name: ui.home, url: abs(routes.home[lang]) }, { name: c.title, url: abs(routes.collections[lang]) }]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: collections.map((collection, index) => ({ '@type': 'ListItem', position: index + 1, name: collection.name, url: abs(collectionUrl(collection.slug, lang)) })),
+  },
+];
+---
+<Base lang={lang} title={c.title} description={c.description} alternates={routes.collections} current="collections" jsonLd={schemas}>
+  <PageHero lang={lang} title={c.h1} lead={c.lead} crumbs={[{ label: c.title }]} />
+
+  <section class="section section--papier">
+    <div class="wrap">
+      <div class="mosaic">
+        {collections.map((collection, index) => <CollectionTile collection={collection} lang={lang} size={sizes[index]} heading="h2" />)}
+      </div>
+      <p class="note-serif section-foot">{c.note}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap anatomie">
+      <div class="anatomie__etiquette" aria-hidden="true">
+        <p class="a-marque">Maison Aulna<sup>1</sup></p>
+        <p class="a-collection">L’Apéritif<sup>2</sup></p>
+        <p class="a-produit">{c.sample.product}<sup>3</sup></p>
+        <p class="a-producteur">{c.sample.maker}<br />{c.sample.place}<sup>4</sup></p>
+        <p class="a-poids">{c.sample.weight}<sup>5</sup></p>
+      </div>
+      <div>
+        <h2>{c.anatomieTitle}</h2>
+        <p class="lead" style="margin-top: 1.25rem">{c.anatomieIntro}</p>
+        <ol>
+          {c.anatomie.map((line) => (
+            <li><div><strong>{line.title}</strong>{line.text}</div></li>
+          ))}
+        </ol>
+        <p style="margin-top: 1.75rem; color: var(--brun-doux)">{c.anatomieNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <Appel title={home[lang].appelTitle} text={home[lang].appelText} href={url('contact', lang)} label={ui.cta.catalogue} secondHref={url('pro', lang)} secondLabel={ui.nav.pro} />
+</Base>

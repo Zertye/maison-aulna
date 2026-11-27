@@ -1,0 +1,15 @@
+---
+// Sceau au monogramme. Sans `ring`, il affiche des initiales (page Fondateurs).
+interface Props { label: string; ring?: string; letters?: string; class?: string; id?: string }
+const { label, ring, letters = 'A', class: className = 'seal', id = 'seal-ring' } = Astro.props;
+const size = letters.length > 2 ? 46 : letters.length === 2 ? 60 : 78;
+const y = letters.length > 2 ? 116 : letters.length === 2 ? 121 : 127;
+---
+<svg class={className} viewBox="0 0 200 200" role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'}>
+  {ring && <defs><path id={id} d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>}
+  <circle cx="100" cy="100" r="98" class="seal__disc" />
+  <circle cx="100" cy="100" r="91" class="seal__line" />
+  {ring && <circle cx="100" cy="100" r="57" class="seal__line" />}
+  {ring && <text class="seal__ring"><textPath href={`#${id}`} startOffset="0" textLength="452" lengthAdjust="spacing">{ring} ✦</textPath></text>}
+  <text class="seal__a" x="100" y={y} text-anchor="middle" style={`font-size:${size}px`}>{letters}</text>
+</svg>

@@ -1,0 +1,43 @@
+---
+import Photo from './Photo.astro';
+import type { Lang } from '@/data/site';
+import { t } from '@/i18n/ui';
+import { url } from '@/i18n/routes';
+
+export interface Crumb { label: string; href?: string }
+interface Props {
+  lang: Lang;
+  title: string;
+  lead?: string;
+  crumbs: Crumb[];
+  photo?: string;
+  photoPosition?: string;
+  photoRatio?: number;
+}
+const { lang, title, lead, crumbs, photo, photoPosition, photoRatio = 4 / 3 } = Astro.props;
+const ui = t(lang);
+const trail: Crumb[] = [{ label: ui.home, href: url('home', lang) }, ...crumbs];
+---
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label={ui.breadcrumb}>
+      <ol>
+        {trail.map((crumb) => (
+          <li>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+    <div class:list={['page-hero__grid', { 'page-hero__grid--seul': !photo }]}>
+      <div>
+        <h1>{title}</h1>
+        {lead && <p class="lead">{lead}</p>}
+        <slot />
+      </div>
+      {photo && (
+        <div class="page-hero__media">
+          <Photo name={photo} lang={lang} ratio={photoRatio} position={photoPosition} sizes="(min-width: 860px) 38vw, 92vw" eager />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

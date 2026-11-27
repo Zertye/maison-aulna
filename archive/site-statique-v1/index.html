@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maison Aulna — Sélection gastronomique du Sud-Ouest</title>
+  <meta name="description" content="Maison Aulna réunit une sélection de spécialités du Sud-Ouest, de fromages et de vins, choisie au contact de producteurs et d’artisans identifiés. Pour les restaurants et les commerces de qualité.">
+  <meta name="theme-color" content="#542D38">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Maison Aulna — Sélection gastronomique du Sud-Ouest">
+  <meta property="og:description" content="Le goût a une origine. Des producteurs de caractère, une sélection qui rassemble.">
+  <meta property="og:image" content="assets/img/partage.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="pl_PL">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+  <header class="site-header" id="entete">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="Maison Aulna">
+        <span class="brand__maison">Maison</span>
+        <span class="brand__aulna">Aulna</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+        <span data-i18n="menu">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="navigation" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="#maison" data-i18n="nav.maison">La maison</a></li>
+          <li><a href="#collections" data-i18n="nav.collections">Collections</a></li>
+          <li><a href="#producteurs" data-i18n="nav.producteurs">Producteurs</a></li>
+          <li><a href="#professionnels" data-i18n="nav.pro">Professionnels</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Langue / Język">
+          <button type="button" data-lang="fr" aria-pressed="true" lang="fr" title="Français">FR</button>
+          <button type="button" data-lang="pl" aria-pressed="false" lang="pl" title="Polski">PL</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- Ouverture -->
+    <section class="hero" aria-labelledby="signature">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title" id="signature" lang="fr">
+            <span class="line"><span>Le goût</span></span>
+            <span class="line"><span>a une origine.</span></span>
+          </h1>
+          <p class="hero__gloss" data-i18n="hero.gloss"></p>
+          <p class="hero__lead" data-i18n="hero.lead">Maison Aulna réunit une sélection de spécialités du Sud&#8288;-&#8288;Ouest, de fromages et de vins, choisie au contact de producteurs et d’artisans identifiés.</p>
+          <div class="hero__actions">
+            <a class="button button--light" href="#collections" data-i18n="hero.cta1">Voir les collections</a>
+            <a class="text-link text-link--light" href="#contact" data-i18n="hero.cta2">Demander le catalogue</a>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <img class="hero__photo" src="assets/img/hero-table-720.webp"
+               srcset="assets/img/hero-table-480.webp 480w, assets/img/hero-table-720.webp 711w"
+               sizes="(min-width: 900px) 42vw, 92vw" width="711" height="640"
+               alt="Des convives trinquent au vin rouge autour d’une table." data-i18n-attr="alt:hero.alt1" fetchpriority="high">
+          <img class="hero__inset" src="assets/img/hero-raisin-360.webp"
+               srcset="assets/img/hero-raisin-360.webp 360w, assets/img/hero-raisin-640.webp 640w"
+               sizes="(min-width: 900px) 17vw, 40vw" width="640" height="480"
+               alt="Une main ouverte tient une petite grappe de raisin noir." data-i18n-attr="alt:hero.alt2">
+
+          <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Maison Aulna, sélection gastronomique du Sud-Ouest" data-i18n-attr="aria-label:seal.label">
+            <defs>
+              <path id="seal-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/>
+            </defs>
+            <circle cx="100" cy="100" r="98" class="seal__disc"/>
+            <circle cx="100" cy="100" r="91" class="seal__line"/>
+            <circle cx="100" cy="100" r="57" class="seal__line"/>
+            <text class="seal__ring"><textPath href="#seal-ring" startOffset="0" textLength="452" lengthAdjust="spacing" data-i18n="seal.ring">SÉLECTION GASTRONOMIQUE DU SUD-OUEST ✦</textPath></text>
+            <text class="seal__a" x="100" y="127" text-anchor="middle">A</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- La maison -->
+    <section class="section maison" id="maison" aria-labelledby="maison-titre">
+      <div class="wrap maison__grid">
+        <div class="maison__head">
+          <h2 id="maison-titre" data-i18n="maison.title">Née dans le Sud&#8288;-&#8288;Ouest, au contact de ceux qui en font le goût.</h2>
+          <img class="maison__photo" src="assets/img/maison-table-960.webp"
+               srcset="assets/img/maison-table-560.webp 560w, assets/img/maison-table-960.webp 960w"
+               sizes="(min-width: 900px) 40vw, 92vw" width="960" height="640" loading="lazy"
+               alt="Une assiette dressée sur une grande table, entre verres de vin, pain et bougies." data-i18n-attr="alt:maison.alt">
+        </div>
+        <div class="maison__story">
+          <p class="lead" data-i18n="maison.p1">Producteurs, chocolatiers, cuisiniers, fromagers et vignerons&nbsp;: nous réunissons des savoir-faire que nous connaissons et des produits que nous avons plaisir à faire découvrir.</p>
+          <p data-i18n="maison.p2">Notre rôle est de choisir, de raconter et de rendre ces produits accessibles au-delà de leur région. Chaque référence conserve son origine et l’identité de ceux qui la font.</p>
+          <p data-i18n="maison.p3">Du premier verre au dernier carré de chocolat, nous défendons une même idée&nbsp;: bien manger commence par de bons produits et se prolonge autour d’une table.</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ul class="piliers">
+          <li>
+            <h3 data-i18n="pilier.gout.t">Le goût</h3>
+            <p data-i18n="pilier.gout.p">Chaque référence mérite sa place dans la sélection&nbsp;: nous la goûtons avant de la retenir et nous indiquons comment la servir.</p>
+          </li>
+          <li>
+            <h3 data-i18n="pilier.origine.t">L’origine</h3>
+            <p data-i18n="pilier.origine.p">Vous savez qui fait le produit et où&nbsp;: le producteur, le lieu de fabrication et, lorsqu’elle est documentée, l’origine des ingrédients.</p>
+          </li>
+          <li>
+            <h3 data-i18n="pilier.partage.t">Le partage</h3>
+            <p data-i18n="pilier.partage.p">Des produits pensés pour la table&nbsp;: formats adaptés, accords, recettes et coffrets.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Collections -->
+    <section class="section collections" id="collections" aria-labelledby="collections-titre">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="collections-titre" data-i18n="col.title">Cinq collections, de l’apéritif à la cave.</h2>
+          <p data-i18n="col.intro">Une même marque et une même exigence. Chaque collection porte sa couleur, pour s’y retrouver d’un coup d’œil.</p>
+        </div>
+
+        <div class="mosaic">
+          <article class="tile tile--aperitif">
+            <img src="assets/img/col-aperitif-1024.webp"
+                 srcset="assets/img/col-aperitif-640.webp 640w, assets/img/col-aperitif-1024.webp 1024w"
+                 sizes="(min-width: 900px) 55vw, 92vw" width="1024" height="640" loading="lazy"
+                 alt="Tranche de terrine servie avec du pain grillé et de la roquette." data-i18n-attr="alt:col.aperitif.alt">
+            <div class="etiquette">
+              <p class="etiquette__marque">Maison Aulna</p>
+              <h3 lang="fr">L’Apéritif</h3>
+              <p class="etiquette__contenu" data-i18n="col.aperitif.c">Terrines, rillettes et spécialités à partager.</p>
+              <p class="etiquette__usage" data-i18n="col.aperitif.u">Sur du pain grillé, quand les invités arrivent.</p>
+            </div>
+          </article>
+
+          <article class="tile tile--table">
+            <img src="assets/img/col-table-960.webp"
+                 srcset="assets/img/col-table-560.webp 560w, assets/img/col-table-960.webp 960w"
+                 sizes="(min-width: 900px) 38vw, 92vw" width="960" height="845" loading="lazy"
+                 alt="Magret de canard tranché, nappé de jus, avec sa garniture." data-i18n-attr="alt:col.table.alt">
+            <div class="etiquette">
+              <p class="etiquette__marque">Maison Aulna</p>
+              <h3 lang="fr">La Table</h3>
+              <p class="etiquette__contenu" data-i18n="col.table.c">Confits, plats cuisinés et conserves gastronomiques.</p>
+              <p class="etiquette__usage" data-i18n="col.table.u">La cuisine du Sud&#8288;-&#8288;Ouest, prête à passer à table.</p>
+            </div>
+          </article>
+
+          <article class="tile tile--douceurs">
+            <img src="assets/img/col-douceurs-853.webp"
+                 srcset="assets/img/col-douceurs-480.webp 480w, assets/img/col-douceurs-853.webp 853w"
+                 sizes="(min-width: 900px) 30vw, 92vw" width="853" height="640" loading="lazy"
+                 alt="Carrés de chocolat noir empilés, entourés de copeaux." data-i18n-attr="alt:col.douceurs.alt">
+            <div class="etiquette">
+              <p class="etiquette__marque">Maison Aulna</p>
+              <h3 lang="fr">Les Douceurs</h3>
+              <p class="etiquette__contenu" data-i18n="col.douceurs.c">Chocolats, biscuits et confiseries.</p>
+              <p class="etiquette__usage" data-i18n="col.douceurs.u">Pour le café, ou pour offrir.</p>
+            </div>
+          </article>
+
+          <article class="tile tile--fromages">
+            <img src="assets/img/col-fromages-853.webp"
+                 srcset="assets/img/col-fromages-480.webp 480w, assets/img/col-fromages-853.webp 853w"
+                 sizes="(min-width: 900px) 30vw, 92vw" width="853" height="640" loading="lazy"
+                 alt="Tomme entamée et ses quartiers, posés sur une ardoise avec des pistaches." data-i18n-attr="alt:col.fromages.alt">
+            <div class="etiquette">
+              <p class="etiquette__marque">Maison Aulna</p>
+              <h3 lang="fr">Les Fromages</h3>
+              <p class="etiquette__contenu" data-i18n="col.fromages.c">Une sélection construite avec un crémier.</p>
+              <p class="etiquette__usage" data-i18n="col.fromages.u">Le nom, l’origine et le producteur de chaque fromage.</p>
+            </div>
+          </article>
+
+          <article class="tile tile--cave">
+            <img src="assets/img/col-cave-678.webp"
+                 srcset="assets/img/col-cave-480.webp 480w, assets/img/col-cave-678.webp 678w"
+                 sizes="(min-width: 900px) 30vw, 92vw" width="678" height="509" loading="lazy"
+                 alt="Du vin rouge versé dans un verre, près d’une planche à partager." data-i18n-attr="alt:col.cave.alt">
+            <div class="etiquette">
+              <p class="etiquette__marque">Maison Aulna</p>
+              <h3 lang="fr">La Cave</h3>
+              <p class="etiquette__contenu" data-i18n="col.cave.c">Les vins des domaines partenaires.</p>
+              <p class="etiquette__usage" data-i18n="col.cave.u">Château Mangot et Château La Brande, à accorder avec le reste de la sélection.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="collections__note" data-i18n="col.note">Le foie gras rejoint la sélection pour les tables de fête.</p>
+      </div>
+    </section>
+
+    <!-- Producteurs -->
+    <section class="producteurs" id="producteurs" aria-labelledby="producteurs-titre">
+      <figure class="origine">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/img/origine-portrait-640.webp 640w, assets/img/origine-portrait-1000.webp 1000w" sizes="100vw">
+          <img src="assets/img/origine-1920.webp"
+               srcset="assets/img/origine-1280.webp 1280w, assets/img/origine-1920.webp 1920w"
+               sizes="100vw" width="1920" height="900" loading="lazy"
+               alt="Coteaux plantés de vignes à Saint-Émilion, un chemin clair serpentant entre les parcelles." data-i18n-attr="alt:origine.alt">
+        </picture>
+        <div class="origine__text">
+          <h2 id="producteurs-titre" data-i18n="origine.title">D’abord un lieu, des gens, un savoir-faire.</h2>
+          <p data-i18n="origine.p">Sur chaque produit, le nom de celui qui le fait et l’endroit où il est fait.</p>
+        </div>
+        <figcaption data-i18n="origine.caption">Vignes de Saint-Émilion, Gironde. Photo&nbsp;: Pascal Moulin, CC&nbsp;BY-SA&nbsp;4.0.</figcaption>
+      </figure>
+
+      <div class="section wrap">
+        <ul class="metiers">
+          <li>
+            <img src="assets/img/metier-vigne-480.webp" srcset="assets/img/metier-vigne-320.webp 320w, assets/img/metier-vigne-480.webp 480w"
+                 sizes="(min-width: 900px) 22vw, 46vw" width="480" height="640" loading="lazy"
+                 alt="Grappes de raisin noir sur la vigne." data-i18n-attr="alt:metier.vigne.alt">
+            <h3 data-i18n="metier.vigne.t">Vignerons</h3>
+            <p data-i18n="metier.vigne.p">Château Mangot, Château La Brande, famille Todeschini. Les domaines gardent leur étiquette et leur identité&nbsp;; nous les réunissons et proposons des accords.</p>
+          </li>
+          <li>
+            <img src="assets/img/metier-fromage-480.webp" srcset="assets/img/metier-fromage-320.webp 320w, assets/img/metier-fromage-480.webp 480w"
+                 sizes="(min-width: 900px) 22vw, 46vw" width="480" height="640" loading="lazy"
+                 alt="Quartiers de fromages affinés empilés sur un étal." data-i18n-attr="alt:metier.fromage.alt">
+            <h3 data-i18n="metier.fromage.t">Fromagers</h3>
+            <p data-i18n="metier.fromage.p">Une sélection construite avec un crémier. Pour chaque fromage&nbsp;: son nom, son origine, son producteur.</p>
+          </li>
+          <li>
+            <img src="assets/img/metier-chocolat-683.webp" srcset="assets/img/metier-chocolat-360.webp 360w, assets/img/metier-chocolat-683.webp 683w"
+                 sizes="(min-width: 900px) 22vw, 46vw" width="683" height="911" loading="lazy"
+                 alt="Pile de tablettes de chocolat aux fruits secs." data-i18n-attr="alt:metier.chocolat.alt">
+            <h3 data-i18n="metier.chocolat.t">Chocolatiers</h3>
+            <p data-i18n="metier.chocolat.p">Des chocolats élaborés dans le Sud&#8288;-&#8288;Ouest et signés par leur chocolatier. L’origine du cacao est précisée lorsqu’elle est documentée.</p>
+          </li>
+          <li>
+            <img src="assets/img/metier-cuisine-422.webp" srcset="assets/img/metier-cuisine-300.webp 300w, assets/img/metier-cuisine-422.webp 422w"
+                 sizes="(min-width: 900px) 22vw, 46vw" width="422" height="563" loading="lazy"
+                 alt="Un cuisinier dresse des assiettes à la pince." data-i18n-attr="alt:metier.cuisine.alt">
+            <h3 data-i18n="metier.cuisine.t">Cuisiniers et conserveurs</h3>
+            <p data-i18n="metier.cuisine.p">Terrines, rillettes, confits, foie gras et plats cuisinés, élaborés par des maisons nommées sur l’étiquette.</p>
+          </li>
+        </ul>
+
+        <div class="principe">
+          <p class="principe__phrase" data-i18n="principe.phrase">Maison Aulna sélectionne et distribue. Les producteurs produisent, élaborent ou affinent, et leur nom reste sur le produit.</p>
+          <p class="principe__appel">
+            <span data-i18n="principe.appel">Vous êtes producteur dans le Sud&#8288;-&#8288;Ouest&nbsp;? Faites découvrir votre travail à de nouveaux clients, en conservant votre identité.</span>
+            <a class="text-link" href="#contact" data-i18n="principe.lien">Nous écrire</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professionnels -->
+    <section class="section pro" id="professionnels" aria-labelledby="pro-titre">
+      <div class="wrap pro__grid">
+        <div class="pro__media">
+          <img src="assets/img/pro-passe-960.webp" srcset="assets/img/pro-passe-560.webp 560w, assets/img/pro-passe-960.webp 960w"
+               sizes="(min-width: 900px) 34vw, 92vw" width="960" height="1200" loading="lazy"
+               alt="Au passe d’un restaurant, des mains dressent des assiettes avant l’envoi." data-i18n-attr="alt:pro.alt">
+        </div>
+        <div class="pro__body">
+          <h2 id="pro-titre" data-i18n="pro.title">Pour les restaurants et les commerces de qualité.</h2>
+          <p class="lead" data-i18n="pro.intro">Nous réunissons des producteurs du Sud&#8288;-&#8288;Ouest au sein d’une sélection gastronomique cohérente. Notre rôle&nbsp;: choisir les références, valoriser leurs origines et organiser leur développement commercial avec un interlocuteur dédié.</p>
+
+          <dl class="circuits">
+            <div>
+              <dt data-i18n="pro.resto.t">Restaurants</dt>
+              <dd>
+                <p data-i18n="pro.resto.p">Des produits sélectionnés avec exigence, des formats adaptés et des approvisionnements organisés.</p>
+                <ul>
+                  <li data-i18n="pro.resto.a">Formats et portions adaptés au service</li>
+                  <li data-i18n="pro.resto.b">Régularité et réassort</li>
+                  <li data-i18n="pro.resto.c">Conservation et coût d’utilisation précisés</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt data-i18n="pro.epicerie.t">Épiceries fines</dt>
+              <dd>
+                <p data-i18n="pro.epicerie.p">Une sélection du Sud&#8288;-&#8288;Ouest qui donne une identité à votre rayon, avec des producteurs à raconter et une gamme facile à découvrir.</p>
+                <ul>
+                  <li data-i18n="pro.epicerie.a">Formats consommateur et coffrets</li>
+                  <li data-i18n="pro.epicerie.b">Une fiche par producteur</li>
+                  <li data-i18n="pro.epicerie.c">Suggestions de dégustation</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt data-i18n="pro.super.t">Supermarchés haut de gamme</dt>
+              <dd>
+                <p data-i18n="pro.super.p">Une collection française cohérente, identifiable en rayon, avec des capacités documentées pour accompagner son développement.</p>
+                <ul>
+                  <li data-i18n="pro.super.a">Lisibilité en rayon</li>
+                  <li data-i18n="pro.super.b">Assortiment organisé par collection</li>
+                  <li data-i18n="pro.super.c">Informations produit complètes</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="pro__footer">
+            <a class="button button--light" href="#contact" data-i18n="hero.cta2">Demander le catalogue</a>
+            <p data-i18n="pro.marche">Premier marché&nbsp;: la Pologne, depuis Varsovie.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-titre">
+      <div class="wrap contact__grid">
+        <div class="contact__intro">
+          <h2 id="contact-titre" data-i18n="contact.title">Parlons de votre carte ou de votre rayon.</h2>
+          <p class="lead" data-i18n="contact.p">Dites-nous qui vous êtes et ce que vous cherchez. Nous vous envoyons le catalogue et les conditions professionnelles.</p>
+          <p class="contact__direct">
+            <span data-i18n="contact.direct">Ou écrivez-nous directement&nbsp;:</span><br>
+            <a class="text-link" data-contact-email href="mailto:contact@maisonaulna.com">contact@maisonaulna.com</a>
+          </p>
+        </div>
+
+        <form class="form" id="formulaire" novalidate>
+          <div class="field">
+            <label for="f-nom" data-i18n="form.nom">Nom et prénom</label>
+            <input id="f-nom" name="nom" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-societe" data-i18n="form.societe">Société</label>
+            <input id="f-societe" name="societe" type="text" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="f-activite" data-i18n="form.activite">Vous représentez</label>
+            <select id="f-activite" name="activite" required>
+              <option value="" data-i18n="form.activite.0">Choisir…</option>
+              <option data-i18n="form.activite.1">Un restaurant</option>
+              <option data-i18n="form.activite.2">Une épicerie fine</option>
+              <option data-i18n="form.activite.3">Un supermarché ou un réseau spécialisé</option>
+              <option data-i18n="form.activite.4">Un producteur</option>
+              <option data-i18n="form.activite.5">Autre</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-pays" data-i18n="form.pays">Pays</label>
+            <input id="f-pays" name="pays" type="text" autocomplete="country-name">
+          </div>
+          <div class="field field--wide">
+            <label for="f-email" data-i18n="form.email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field field--wide">
+            <label for="f-message" data-i18n="form.message">Votre demande</label>
+            <textarea id="f-message" name="message" rows="5"></textarea>
+          </div>
+          <div class="form__end field--wide">
+            <button class="button" type="submit" data-i18n="form.envoyer">Envoyer la demande</button>
+            <p class="form__note" data-i18n="form.note">Vos informations servent uniquement à répondre à votre demande.</p>
+          </div>
+          <p class="form__status field--wide" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <a class="brand brand--footer" href="#top" aria-label="Maison Aulna">
+          <span class="brand__maison">Maison</span>
+          <span class="brand__aulna">Aulna</span>
+        </a>
+        <p class="site-footer__desc">
+          <span lang="fr">Sélection gastronomique du Sud&#8288;-&#8288;Ouest</span><br>
+          <span lang="pl">Wyselekcjonowane specjały z południowo-zachodniej Francji</span>
+        </p>
+      </div>
+
+      <ul class="site-footer__nav">
+        <li><a href="#maison" data-i18n="nav.maison">La maison</a></li>
+        <li><a href="#collections" data-i18n="nav.collections">Collections</a></li>
+        <li><a href="#producteurs" data-i18n="nav.producteurs">Producteurs</a></li>
+        <li><a href="#professionnels" data-i18n="nav.pro">Professionnels</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="site-footer__legal">
+        <p data-i18n="footer.alcool">L’abus d’alcool est dangereux pour la santé. À consommer avec modération.</p>
+        <details class="credits">
+          <summary data-i18n="footer.credits">Crédits photographiques</summary>
+          <p data-i18n="footer.credits.note">Photographies d’illustration&nbsp;: elles ne représentent ni les produits ni les producteurs de la sélection.</p>
+          <ul>
+            <li>Vignes de Saint-Émilion&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Saint-Emilion,_vignoble_3.jpg" rel="noopener">«&nbsp;Saint-Emilion, vignoble&nbsp;3&nbsp;»</a>, Pascal Moulin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener license">CC&nbsp;BY-SA&nbsp;4.0</a>, Wikimedia Commons — <span data-i18n="footer.credits.crop">image recadrée</span>.</li>
+            <li><span data-i18n="footer.credits.cc0">Domaine public (CC0)</span>, StockSnap&nbsp;:
+              <a href="https://stocksnap.io/photo/friends-family-EI9BBWFMXB" rel="noopener">Helena Lopes</a>,
+              <a href="https://stocksnap.io/photo/grapes-fruits-JB7KPPH5FB" rel="noopener">Caio Resende</a>,
+              <a href="https://stocksnap.io/photo/restaurant-food-47E77904CB" rel="noopener">Jay Wennington</a>,
+              <a href="https://stocksnap.io/photo/gourmet-food-BGROKWFVRK" rel="noopener">Tim Sullivan</a>,
+              <a href="https://stocksnap.io/photo/dark-chocolate-Z7A3GBMGOX" rel="noopener">Michał Grosicki</a>,
+              <a href="https://stocksnap.io/photo/cheese-board-IDWG2ABOTY" rel="noopener">Foodie Girl</a>,
+              <a href="https://stocksnap.io/photo/grapes-fruit-L40MK4MIEJ" rel="noopener">Ian Schneider</a>,
+              <a href="https://stocksnap.io/photo/cheese-food-ABFRSZL8XB" rel="noopener">Jakub Rostkowski</a>,
+              <a href="https://stocksnap.io/photo/chef-cook-J2W0D3CO2L" rel="noopener">Fabrizio Magoni</a>,
+              <a href="https://stocksnap.io/photo/food-chef-70RXKSHZDO" rel="noopener">Matt Bango</a>.</li>
+            <li><span data-i18n="footer.credits.cc0">Domaine public (CC0)</span>, Rawpixel&nbsp;:
+              <a href="https://www.rawpixel.com/image/6019650/photo-image-public-domain-celebrations-birthday" rel="noopener">terrine</a>,
+              <a href="https://www.rawpixel.com/image/5920529/photo-image-background-christmas-public-domain" rel="noopener">vin rouge</a>,
+              <a href="https://www.rawpixel.com/image/5925458/photo-image-background-public-domain-wood" rel="noopener">tablettes de chocolat</a>.</li>
+          </ul>
+        </details>
+        <p class="site-footer__copy">© 2026 Maison Aulna</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

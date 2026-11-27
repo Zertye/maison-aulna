@@ -1,0 +1,29 @@
+---
+import Photo from './Photo.astro';
+import type { Lang } from '@/data/site';
+import { t } from '@/i18n/ui';
+import { articleUrl } from '@/i18n/routes';
+import { articleSlug, readingTime, type Article } from '@/lib/articles';
+
+interface Props { article: Article; lang: Lang; featured?: boolean; heading?: 'h2' | 'h3'; eager?: boolean }
+const { article, lang, featured = false, heading: Heading = 'h3', eager = false } = Astro.props;
+const ui = t(lang);
+const { title, description, category, cover } = article.data;
+---
+<article class:list={['carte', { 'carte--une': featured }]}>
+  <Photo
+    name={cover}
+    lang={lang}
+    alt=""
+    ratio={featured ? 16 / 10 : 3 / 2}
+    width={featured ? 1024 : 720}
+    sizes={featured ? '(min-width: 900px) 55vw, 92vw' : '(min-width: 900px) 30vw, (min-width: 560px) 46vw, 92vw'}
+    eager={eager}
+  />
+  <div>
+    <p class="carte__rubrique">{ui.categories[category].name}</p>
+    <Heading><a href={articleUrl(articleSlug(article), lang)}>{title}</a></Heading>
+    <p>{description}</p>
+    <p class="carte__temps">{ui.journal.readingTime(readingTime(article))}</p>
+  </div>
+</article>

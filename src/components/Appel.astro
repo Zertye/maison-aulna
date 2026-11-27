@@ -1,0 +1,17 @@
+---
+// Bandeau d'appel en bas de page : un titre, une phrase, une action.
+interface Props { title: string; text: string; href: string; label: string; secondHref?: string; secondLabel?: string }
+const { title, text, href, label, secondHref, secondLabel } = Astro.props;
+---
+<section class="appel">
+  <div class="wrap appel__grid">
+    <h2>{title}</h2>
+    <div>
+      <p>{text}</p>
+      <div class="actions">
+        <a class="button button--light" href={href}>{label}</a>
+        {secondHref && <a class="text-link text-link--light" href={secondHref}>{secondLabel}</a>}
+      </div>
+    </div>
+  </div>
+</section>

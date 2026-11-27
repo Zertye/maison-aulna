@@ -1,0 +1,139 @@
+---
+import { site, type Lang } from '@/data/site';
+import { t } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = t(lang).form;
+const messages = { required: f.required, emailInvalid: f.emailInvalid, invalid: f.invalid, mailto: f.mailto, sending: f.sending, sent: f.sent, failed: f.failed, subject: f.subject };
+---
+<form class="form" id="formulaire" novalidate data-email={site.email} data-endpoint={site.formEndpoint} data-lang={lang} data-messages={JSON.stringify(messages)}>
+  <div class="field">
+    <label for="f-nom">{f.nom}</label>
+    <input id="f-nom" name="nom" type="text" autocomplete="name" required />
+  </div>
+  <div class="field">
+    <label for="f-societe">{f.societe}</label>
+    <input id="f-societe" name="societe" type="text" autocomplete="organization" required />
+  </div>
+  <div class="field">
+    <label for="f-activite">{f.activite}</label>
+    <select id="f-activite" name="activite" required>
+      {f.activites.map((label, index) => <option value={index === 0 ? '' : label}>{label}</option>)}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-pays">{f.pays}</label>
+    <input id="f-pays" name="pays" type="text" autocomplete="country-name" />
+  </div>
+  <div class="field field--wide">
+    <label for="f-email">{f.email}</label>
+    <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+  </div>
+  <div class="field field--wide">
+    <label for="f-message">{f.message}</label>
+    <textarea id="f-message" name="message" rows="5"></textarea>
+  </div>
+  <div class="form__end field--wide">
+    <button class="button" type="submit">{f.envoyer}</button>
+    <p class="form__note">{f.note}</p>
+  </div>
+  <p class="form__status field--wide" id="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.getElementById('formulaire') as HTMLFormElement | null;
+  if (form) {
+    const status = document.getElementById('form-status')!;
+    const messages = JSON.parse(form.dataset.messages!) as Record<string, string>;
+    const email = form.dataset.email!;
+    const endpoint = form.dataset.endpoint ?? '';
+    type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+    const setStatus = (text: string, isError = false) => {
+      status.textContent = text;
+      status.classList.toggle('is-error', isError);
+    };
+
+    const errorFor = (field: Field) => {
+      if (field.validity.valueMissing) return messages.required;
+      if (field.validity.typeMismatch) return messages.emailInvalid;
+      return '';
+    };
+
+    // Affiche ou retire le message d'erreur d'un champ ; renvoie vrai si le champ est valide.
+    const check = (field: Field) => {
+      const text = errorFor(field);
+      const id = `${field.id}-erreur`;
+      let note = document.getElementById(id);
+      if (!text) {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+        note?.remove();
+        return true;
+      }
+      if (!note) {
+        note = document.createElement('p');
+        note.id = id;
+        note.className = 'field__error';
+        field.after(note);
+      }
+      note.textContent = text;
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', id);
+      return false;
+    };
+
+    form.addEventListener('input', (event) => {
+      const field = event.target as Field;
+      if (field.getAttribute('aria-invalid')) check(field);
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const fields = [...form.querySelectorAll<Field>('input, select, textarea')];
+      const invalid = fields.filter((field) => !check(field));
+      if (invalid.length) {
+        setStatus(messages.invalid, true);
+        invalid[0].focus();
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const label = (id: string) => form.querySelector(`label[for="${id}"]`)!.textContent;
+
+      if (!endpoint) {
+        const lines = [
+          `${label('f-nom')} : ${data.nom}`,
+          `${label('f-societe')} : ${data.societe}`,
+          `${label('f-activite')} : ${data.activite}`,
+          `${label('f-pays')} : ${data.pays || '—'}`,
+          `${label('f-email')} : ${data.email}`,
+          '',
+          data.message || '',
+        ];
+        location.href = `mailto:${email}?subject=${encodeURIComponent(`${messages.subject} — ${data.societe}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        setStatus(messages.mailto);
+        return;
+      }
+
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true;
+      setStatus(messages.sending);
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...data, langue: form.dataset.lang }),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        form.reset();
+        setStatus(messages.sent);
+      } catch {
+        setStatus(messages.failed, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

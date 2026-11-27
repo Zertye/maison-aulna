@@ -1,0 +1,157 @@
+---
+import Base from '@/layouts/Base.astro';
+import Photo from '@/components/Photo.astro';
+import Seal from '@/components/Seal.astro';
+import Appel from '@/components/Appel.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import CollectionTile from '@/components/CollectionTile.astro';
+import type { Lang } from '@/data/site';
+import { collections } from '@/data/collections';
+import { home, metiers } from '@/i18n/pages';
+import { t } from '@/i18n/ui';
+import { routes, url } from '@/i18n/routes';
+import { getArticles } from '@/lib/articles';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = home[lang];
+const ui = t(lang);
+const articles = (await getArticles(lang)).slice(0, 3);
+const sizes = ['large', 'moyenne', 'petite', 'petite', 'petite'] as const;
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Maison Aulna',
+  url: new URL(routes.home[lang], Astro.site).href,
+  inLanguage: lang,
+};
+---
+<Base lang={lang} title={c.title} description={c.description} alternates={routes.home} jsonLd={[website]}>
+  <section class="hero" aria-labelledby="signature">
+    <div class="hero__inner">
+      <div>
+        <h1 class="hero__title" id="signature" lang="fr">
+          <span class="line"><span>Le goût</span></span>
+          <span class="line"><span>a une origine.</span></span>
+        </h1>
+        {c.gloss && <p class="hero__gloss">{c.gloss}</p>}
+        <p class="hero__lead">{c.lead}</p>
+        <div class="actions">
+          <a class="button button--light" href={url('collections', lang)}>{ui.cta.collections}</a>
+          <a class="text-link text-link--light" href={url('contact', lang)}>{ui.cta.catalogue}</a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <Photo name="tablee" lang={lang} ratio={10 / 9} position="right" width={720} sizes="(min-width: 900px) 36vw, 92vw" class="hero__photo" eager />
+        <Photo name="raisin-main" lang={lang} ratio={4 / 3} width={640} sizes="(min-width: 900px) 16vw, 40vw" class="hero__inset" eager />
+        <Seal label={c.sealLabel} ring={c.sealRing} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="maison-titre">
+    <div class="wrap duo">
+      <div>
+        <h2 id="maison-titre">{c.maisonTitle}</h2>
+        <div class="duo__media" style="margin-top: clamp(2rem, 4vw, 3.5rem)">
+          <Photo name="table-dressee" lang={lang} ratio={3 / 2} sizes="(min-width: 900px) 42vw, 92vw" />
+        </div>
+      </div>
+      <div class="duo__text">
+        <p class="serif-lead">{c.maisonLead}</p>
+        <p>{c.maisonText}</p>
+        <p><a class="text-link" href={url('maison', lang)}>{c.maisonLink}</a></p>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top: clamp(4rem, 8vw, 7rem)">
+      <ul class="colonnes">
+        {c.piliers.map((pilier) => (
+          <li>
+            <h3>{pilier.title}</h3>
+            <p>{pilier.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--papier" aria-labelledby="collections-titre">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="collections-titre">{c.collectionsTitle}</h2>
+        <p>{c.collectionsIntro}</p>
+      </div>
+      <div class="mosaic">
+        {collections.map((collection, index) => <CollectionTile collection={collection} lang={lang} size={sizes[index]} />)}
+      </div>
+      <div class="section-foot actions">
+        <p class="note-serif">{c.collectionsNote}</p>
+        <a class="text-link" href={url('collections', lang)}>{c.collectionsLink}</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="producteurs-titre">
+    <figure class="origine">
+      <Photo name="vignes-saint-emilion" lang={lang} ratio={32 / 15} width={1920} sizes="100vw" />
+      <div class="origine__text">
+        <h2 id="producteurs-titre">{c.origineTitle}</h2>
+        <p>{c.origineText}</p>
+      </div>
+      <figcaption>{c.origineCaption}</figcaption>
+    </figure>
+
+    <div class="section wrap">
+      <ul class="metiers">
+        {metiers[lang].map((metier) => (
+          <li>
+            <Photo name={metier.photo} lang={lang} ratio={3 / 4} width={600} sizes="(min-width: 900px) 22vw, 46vw" />
+            <h3>{metier.title}</h3>
+            <p>{metier.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="principe" style="margin-top: clamp(4rem, 8vw, 6.5rem)">
+        <p class="principe__phrase">{c.principe}</p>
+        <div class="principe__appel">
+          <a class="text-link" href={url('producteurs', lang)}>{c.producteursLink}</a>
+          <a class="text-link" href={url('fondateurs', lang)}>{c.fondateursLink}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sombre" aria-labelledby="pro-titre">
+    <div class="wrap duo duo--inverse duo--centre">
+      <div class="duo__media">
+        <Photo name="passe" lang={lang} ratio={4 / 3} sizes="(min-width: 900px) 38vw, 92vw" />
+      </div>
+      <div class="duo__text">
+        <h2 id="pro-titre">{c.proTitle}</h2>
+        <p class="lead">{c.proText}</p>
+        <div class="actions">
+          <a class="button button--light" href={url('pro', lang)}>{c.proLink}</a>
+          <a class="text-link" href={url('contact', lang)}>{ui.cta.catalogue}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {articles.length > 0 && (
+    <section class="section" aria-labelledby="journal-titre">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="journal-titre">{c.journalTitle}</h2>
+          <p>{c.journalText}</p>
+        </div>
+        <div class="articles">
+          {articles.map((article) => <ArticleCard article={article} lang={lang} />)}
+        </div>
+        <p class="section-foot"><a class="text-link" href={url('journal', lang)}>{ui.journal.seeAll}</a></p>
+      </div>
+    </section>
+  )}
+
+  <Appel title={c.appelTitle} text={c.appelText} href={url('contact', lang)} label={ui.cta.catalogue} />
+</Base>

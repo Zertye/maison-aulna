@@ -1,0 +1,161 @@
+---
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Photo from '@/components/Photo.astro';
+import Appel from '@/components/Appel.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { site, type Lang } from '@/data/site';
+import { photo } from '@/data/photos';
+import { collection as getCollectionData } from '@/data/collections';
+import { home } from '@/i18n/pages';
+import { t } from '@/i18n/ui';
+import { routes, url, categoryUrl, articleUrl, collectionUrl } from '@/i18n/routes';
+import { getArticles, getTranslation, articleSlug, readingTime, formatDate, relatedArticles, breadcrumbSchema, type Article } from '@/lib/articles';
+
+interface Props { article: Article; lang: Lang }
+const { article, lang } = Astro.props;
+const ui = t(lang);
+const { title, description, date, updated, category, cover, keyPoints, faq, collections } = article.data;
+
+const { Content, headings } = await render(article);
+const toc = headings.filter((heading) => heading.depth === 2);
+const minutes = readingTime(article);
+const related = relatedArticles(article, await getArticles(lang));
+const translation = await getTranslation(article);
+
+const other: Lang = lang === 'fr' ? 'pl' : 'fr';
+const self = articleUrl(articleSlug(article), lang);
+// Sans traduction, le sélecteur de langue renvoie vers l'index du journal de l'autre langue.
+const alternates = { [lang]: self, [other]: translation ? articleUrl(articleSlug(translation), other) : routes.journal[other] } as Record<Lang, string>;
+
+const abs = (path: string) => new URL(path, Astro.site).href;
+const image = photo(cover);
+const share = await getImage({ src: image.src, width: Math.min(1200, image.src.width), height: Math.round(Math.min(1200, image.src.width) / 1.905), fit: 'cover', format: 'jpg' });
+const cat = ui.categories[category];
+
+const schemas: Record<string, unknown>[] = [
+  breadcrumbSchema([
+    { name: ui.home, url: abs(routes.home[lang]) },
+    { name: ui.journal.title, url: abs(routes.journal[lang]) },
+    { name: cat.name, url: abs(categoryUrl(category, lang)) },
+    { name: title, url: abs(self) },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    image: abs(share.src),
+    datePublished: date.toISOString(),
+    dateModified: (updated ?? date).toISOString(),
+    inLanguage: lang,
+    articleSection: cat.name,
+    mainEntityOfPage: abs(self),
+    author: { '@type': 'Organization', name: site.name, url: abs('/') },
+    publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: abs('/favicon.svg') } },
+  },
+];
+if (faq.length) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((entry) => ({ '@type': 'Question', name: entry.question, acceptedAnswer: { '@type': 'Answer', text: entry.answer } })),
+  });
+}
+---
+<Base lang={lang} title={title} description={description} alternates={alternates} current="journal" image={share.src} type="article" jsonLd={schemas}>
+  <article>
+    <header class="article-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label={ui.breadcrumb}>
+          <ol>
+            <li><a href={url('home', lang)}>{ui.home}</a></li>
+            <li><a href={url('journal', lang)}>{ui.journal.title}</a></li>
+          </ol>
+        </nav>
+        <a class="article-hero__rubrique" href={categoryUrl(category, lang)}>{cat.name}</a>
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+        <p class="article-hero__meta">
+          <span>{ui.journal.published} <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time></span>
+          {updated && <span>{ui.journal.updated} <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated, lang)}</time></span>}
+          <span>{ui.journal.readingTime(minutes)}</span>
+        </p>
+      </div>
+    </header>
+
+    <figure class="wrap article-cover" style="margin-block-end: 0">
+      <Photo name={cover} lang={lang} ratio={2 / 1} width={1600} sizes="(min-width: 1340px) 1248px, 92vw" eager />
+      <figcaption>
+        {image.credit.author ? `${image.credit.author}, ` : ''}<a href={image.credit.url} rel="noopener">{image.credit.source}</a>, {image.credit.license}
+      </figcaption>
+    </figure>
+
+    <div class="wrap article-layout">
+      {toc.length > 1 && (
+        <nav class="sommaire" aria-label={ui.journal.toc}>
+          <h2>{ui.journal.toc}</h2>
+          <ol>
+            {toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+          </ol>
+        </nav>
+      )}
+
+      <div>
+        {keyPoints.length > 0 && (
+          <aside class="a-retenir">
+            <h2>{ui.journal.keyPoints}</h2>
+            <ul class="tirets tirets--grand">
+              {keyPoints.map((point) => <li>{point}</li>)}
+            </ul>
+          </aside>
+        )}
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {category === 'vins-accords' && <p style="margin-top: 2rem; font-size: 0.9375rem; color: var(--brun-doux)">{ui.footer.alcohol}</p>}
+
+        {faq.length > 0 && (
+          <section class="article-bloc">
+            <h2>{ui.journal.faq}</h2>
+            <div class="faq">
+              {faq.map((entry) => (
+                <details>
+                  <summary>{entry.question}</summary>
+                  <p>{entry.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {collections.length > 0 && (
+          <section class="article-bloc">
+            <h2>{ui.journal.inCollections}</h2>
+            <ul class="liens-collections">
+              {collections.map((slug) => (
+                <li class={`repere--${slug}`}><a href={collectionUrl(slug, lang)} lang="fr">{getCollectionData(slug).name}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section section--papier">
+      <div class="wrap">
+        <div class="section-head section-head--seul"><h2>{ui.journal.related}</h2></div>
+        <div class="articles">
+          {related.map((item) => <ArticleCard article={item} lang={lang} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Appel title={home[lang].appelTitle} text={home[lang].appelText} href={url('contact', lang)} label={ui.cta.catalogue} />
+</Base>
